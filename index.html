@@ -590,6 +590,14 @@ select.field,input.field,textarea.field{width:100%;background:var(--card);border
 .poem p { margin: 7px 0; text-align: center; font-weight: 600; line-height: 2; }
 .poem p + p { border-top: 1px dashed #e3d6bd; padding-top: 7px; }
 
+/* ---- السحب والإفلات + لوحة المفاتيح ---- */
+.order-item{cursor:grab;touch-action:none;position:relative}
+.order-item.dragging{opacity:.45}
+.order-item.sel{outline:3px solid var(--accent);outline-offset:3px}
+.order-item:focus-visible,[data-pick]:focus-visible,.rail-nav:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[data-pick].drop-hot{outline:3px dashed var(--accent);outline-offset:2px;background:var(--accent-soft,#eaf3ef)}
+.drag-ghost{position:fixed;z-index:9999;pointer-events:none;opacity:.9;background:var(--card);border:1.5px solid var(--accent);border-radius:8px;padding:7px 11px;font-size:12.5px;max-width:260px}
+
 </style>
 </head>
 <body>
@@ -628,6 +636,7 @@ select.field,input.field,textarea.field{width:100%;background:var(--card);border
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="a11y-live" class="sr-only" role="status" aria-live="polite"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
   <div class="modal-card">
     <h3 id="modalTitle"></h3>
@@ -4786,6 +4795,12 @@ function go(name, opts) {
 
 /* ---------- واجهة عامة ---------- */
 let toastTimer = null;
+function announce(msg) {
+  const live = document.getElementById('a11y-live');
+  if (live) { live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 30); }
+  else { toast(msg); }
+}
+
 function toast(msg) {
   const t = document.getElementById('toast');
   if (!t) return;
@@ -5078,6 +5093,20 @@ function renderLesson(opts) {
     });
   });
   wireActivity(l, el);
+
+  /* ---- التنقل بلوحة المفاتيح: ← التالي، → السابق، Enter التالي، Esc خروج ---- */
+  if (el._keys) el.removeEventListener('keydown', el._keys);
+  el._keys = function (ev) {
+    if (ev.target.closest('input, textarea, select, button, a, .activity, .order-item, [data-pick]')) return;
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if (ev.key === 'ArrowLeft') { ev.preventDefault(); setStep(step + 1); }
+    else if (ev.key === 'ArrowRight') { ev.preventDefault(); setStep(step - 1); }
+    else if (ev.key === 'Enter' && !ev.target.closest('button, a')) { ev.preventDefault(); setStep(step + 1); }
+    else if (ev.key === 'Escape') { ev.preventDefault(); go('journey'); }
+  };
+  el.addEventListener('keydown', el._keys);
+  el.setAttribute('tabindex', '-1');
+  if (!el.contains(document.activeElement)) el.focus({ preventScroll: true });
 }
 
 /* ---------- الأنشطة ---------- */
@@ -5090,10 +5119,10 @@ function renderActivity(l, a, i) {
   if (a.type === 'sort') {
     inner = a.items.map(function (it, idx) {
       const picked = saved && saved.picks ? saved.picks[idx] : null;
-      return '<div class="order-item" data-idx="' + idx + '">' +
+      return '<div class="order-item" data-idx="' + idx + '" draggable="true" tabindex="0" role="group" aria-label="' + esc(it.text) + ' — اسحبني أو اضغط Enter ثم اختر التصنيف">' +
         '<span class="order-text">' + esc(it.text) + '</span>' +
         '<span class="pick-btns">' + a.groups.map(function (g, gi) {
-          return '<button type="button" class="btn btn-sm ' + (picked === gi ? '' : 'btn-ghost') + '" data-pick="' + idx + ':' + gi + '">' + esc(g) + '</button>';
+          return '<button type="button" class="btn btn-sm ' + (picked === gi ? '' : 'btn-ghost') + '" data-pick="' + idx + ':' + gi + '" data-drop="' + idx + ':' + gi + '" aria-pressed="' + (picked === gi ? 'true' : 'false') + '">' + esc(g) + '</button>';
         }).join('') + '</span></div>';
     }).join('');
   } else if (a.type === 'fill') {
@@ -5128,6 +5157,97 @@ function wireActivity(l, root) {
       renderLesson({ lessonId: l.id });
     });
   });
+  /* ---- السحب والإفلات (ماوس + لمس) والبديل بلوحة المفاتيح ---- */
+  (function () {
+    const items = box.querySelectorAll('.order-item');
+    let ghost = null, dragging = null, lastHot = null;
+
+    function setPick(idx, gi) {
+      saved.picks = saved.picks || [];
+      saved.picks[idx] = gi;
+      state.activities[key] = saved; saveSoon();
+      renderLesson({ lessonId: l.id });
+      const back = document.querySelector('#screen-lesson .order-item[data-idx="' + idx + '"]');
+      if (back) back.focus();
+      announce('تم وضع العنصر في تصنيف ' + a.groups[gi]);
+    }
+
+    function hot(el) {
+      if (lastHot === el) return;
+      if (lastHot) lastHot.classList.remove('drop-hot');
+      lastHot = el;
+      if (lastHot) lastHot.classList.add('drop-hot');
+    }
+
+    function targetAt(x, y) {
+      const el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('[data-drop]') : null;
+    }
+
+    items.forEach(function (item) {
+      item.addEventListener('pointerdown', function (ev) {
+        if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+        if (ev.target.closest('button')) return;
+        dragging = item;
+        try { item.setPointerCapture(ev.pointerId); } catch (e) {}
+        item.classList.add('dragging');
+        ghost = item.cloneNode(true);
+        ghost.classList.add('drag-ghost');
+        document.body.appendChild(ghost);
+        moveGhost(ev.clientX, ev.clientY);
+        ev.preventDefault();
+      });
+      item.addEventListener('pointermove', function (ev) {
+        if (dragging !== item) return;
+        moveGhost(ev.clientX, ev.clientY);
+        hot(targetAt(ev.clientX, ev.clientY));
+      });
+      function finish(ev) {
+        if (dragging !== item) return;
+        const t = targetAt(ev.clientX, ev.clientY);
+        dragging = null;
+        item.classList.remove('dragging');
+        if (ghost) { ghost.remove(); ghost = null; }
+        hot(null);
+        if (t) {
+          const parts = t.getAttribute('data-drop').split(':');
+          setPick(+parts[0], +parts[1]);
+        }
+      }
+      item.addEventListener('pointerup', finish);
+      item.addEventListener('pointercancel', finish);
+      item.addEventListener('dragstart', function (ev) { ev.preventDefault(); });
+
+      item.addEventListener('keydown', function (ev) {
+        const btns = Array.prototype.slice.call(item.querySelectorAll('[data-pick]'));
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          if (item.classList.contains('sel')) { item.classList.remove('sel'); announce('أُلغي اختيار العنصر'); return; }
+          items.forEach(function (o) { o.classList.remove('sel'); });
+          item.classList.add('sel');
+          announce('اختير العنصر. اختر التصنيف بالأسهم ثم Enter، أو بالأرقام.');
+          if (btns[0]) btns[0].focus();
+        } else if (ev.key === 'Escape') {
+          item.classList.remove('sel');
+        }
+      });
+      item.querySelectorAll('[data-pick]').forEach(function (b) {
+        b.addEventListener('keydown', function (ev) {
+          const btns = Array.prototype.slice.call(item.querySelectorAll('[data-pick]'));
+          const at = btns.indexOf(b);
+          if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') { ev.preventDefault(); if (btns[at - 1]) btns[at - 1].focus(); }
+          else if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') { ev.preventDefault(); if (btns[at + 1]) btns[at + 1].focus(); }
+        });
+      });
+    });
+
+    function moveGhost(x, y) {
+      if (!ghost) return;
+      ghost.style.left = (x + 10) + 'px';
+      ghost.style.top = (y + 10) + 'px';
+    }
+  })();
+
   box.querySelectorAll('[data-fill]').forEach(function (inp) {
     inp.addEventListener('input', function () {
       saved.values = saved.values || [];
