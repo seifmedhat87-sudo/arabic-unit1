@@ -568,6 +568,13 @@ select.field,input.field,textarea.field{width:100%;background:var(--card);border
 .cover-map{border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;margin-bottom:var(--sp-3)}
 .cm-head{padding-bottom:8px;margin-bottom:4px}
 .stat-row{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stat{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.stat b{font-size:var(--fs-lg);line-height:1.3;font-weight:700}
+.stat span{font-size:11.5px;color:var(--ink-3);font-weight:600}
+.cm-row{display:grid;grid-template-columns:1fr auto;gap:4px 8px}
+.cm-row>span:first-child{grid-column:1;font-weight:700}
+.cm-row>.field-hint{grid-column:2;text-align:end}
+.cm-row>.chip{grid-row:2;grid-column:auto;justify-self:start;font-size:10.5px}
 
 </style>
 </head>
