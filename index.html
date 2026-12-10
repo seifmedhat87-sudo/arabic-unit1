@@ -523,6 +523,19 @@ tbody tr:hover{background:#fcf9f2}
   a[href]:after{content:""}
 }
 
+/* تصحيح تعارضات مع تنسيقات سابقة */
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--sp-4)}
+.legend .chip{margin:0}
+.bar-row{display:block;grid-template-columns:none;margin-bottom:var(--sp-3)}
+.bar-row .progress{margin-top:4px}
+.intro-art{background:var(--card);min-height:0;display:block;padding:0;border-radius:var(--r-lg)}
+.intro-art .panel{border:0;box-shadow:none}
+.track-meta{margin-inline-start:auto;align-items:flex-start}
+.track-head{align-items:flex-start}
+.lesson-row .lesson-body b{display:block;font-size:var(--fs-sm)}
+.lesson-row .chip{margin-inline-start:auto}
+.score-ring>span span{display:block}
+
 </style>
 </head>
 <body>
@@ -1200,6 +1213,7 @@ function go(name, opts) {
   state.lastScreen = name;
   saveSoon();
   if (name === 'journey') renderJourney();
+  if (name === 'lesson') renderLesson(opts);
   if (name === 'practice') renderPractice(opts);
   if (name === 'exam') renderExam(opts);
   if (name === 'results') renderResults();
