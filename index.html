@@ -558,6 +558,8 @@ select.field,input.field,textarea.field{width:100%;background:var(--card);border
 .opt.sel .opt-key{background:var(--primary);color:#fff;border-color:var(--primary)}
 .opt>span:last-child{flex:1;min-width:0}
 .qbank-row .chip{flex:none}
+#screen-practice .q-card{max-width:900px}
+.opt>span:last-child{text-align:start}
 
 </style>
 </head>
@@ -1992,7 +1994,7 @@ function startExam(cfg) {
     tracks: cfg.tracks || TRACKS.map(function (t) { return t.id; }),
   };
   saveState();
-  renderExam();
+  if (currentScreen === 'exam') renderExam(); else go('exam');
 }
 
 function renderExamRun(el) {
