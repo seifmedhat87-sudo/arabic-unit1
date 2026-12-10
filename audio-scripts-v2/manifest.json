@@ -1,0 +1,234 @@
+{
+ "generatedAt": "2026-12-10T16:07:09.907Z",
+ "style": "مدرّس مصري، عامية تعليمية، نبرة دافية وأسئلة للطالب",
+ "lessons": [
+  {
+   "lessonId": "qiraa-1",
+   "order": 1,
+   "title": "مكارم الأخلاق وخاتم الطائي",
+   "dir": "lesson-01",
+   "parts": [
+    {
+     "file": "lesson-01/part-01.txt",
+     "chars": 3853
+    },
+    {
+     "file": "lesson-01/part-02.txt",
+     "chars": 1438
+    }
+   ],
+   "mp3": "lesson-01.mp3",
+   "totalChars": 5291
+  },
+  {
+   "lessonId": "qiraa-models",
+   "order": 2,
+   "title": "نماذج قراءة متحررة المحتوى",
+   "dir": "lesson-02",
+   "parts": [
+    {
+     "file": "lesson-02/part-01.txt",
+     "chars": 3772
+    },
+    {
+     "file": "lesson-02/part-02.txt",
+     "chars": 3813
+    },
+    {
+     "file": "lesson-02/part-03.txt",
+     "chars": 213
+    }
+   ],
+   "mp3": "lesson-02.mp3",
+   "totalChars": 7798
+  },
+  {
+   "lessonId": "qiraa-2",
+   "order": 3,
+   "title": "قيم اجتماعية",
+   "dir": "lesson-03",
+   "parts": [
+    {
+     "file": "lesson-03/part-01.txt",
+     "chars": 3683
+    },
+    {
+     "file": "lesson-03/part-02.txt",
+     "chars": 3880
+    },
+    {
+     "file": "lesson-03/part-03.txt",
+     "chars": 3083
+    }
+   ],
+   "mp3": "lesson-03.mp3",
+   "totalChars": 10646
+  },
+  {
+   "lessonId": "qiraa-3",
+   "order": 4,
+   "title": "تكنولوجيا المعلومات",
+   "dir": "lesson-04",
+   "parts": [
+    {
+     "file": "lesson-04/part-01.txt",
+     "chars": 3865
+    },
+    {
+     "file": "lesson-04/part-02.txt",
+     "chars": 3838
+    },
+    {
+     "file": "lesson-04/part-03.txt",
+     "chars": 1687
+    }
+   ],
+   "mp3": "lesson-04.mp3",
+   "totalChars": 9390
+  },
+  {
+   "lessonId": "adab-1",
+   "order": 1,
+   "title": "الأدب في العصر الجاهلي",
+   "dir": "lesson-05",
+   "parts": [
+    {
+     "file": "lesson-05/part-01.txt",
+     "chars": 3788
+    },
+    {
+     "file": "lesson-05/part-02.txt",
+     "chars": 2268
+    }
+   ],
+   "mp3": "lesson-05.mp3",
+   "totalChars": 6056
+  },
+  {
+   "lessonId": "nusus-1",
+   "order": 1,
+   "title": "شباب تسامى للعلا وكهول",
+   "dir": "lesson-06",
+   "parts": [
+    {
+     "file": "lesson-06/part-01.txt",
+     "chars": 3841
+    },
+    {
+     "file": "lesson-06/part-02.txt",
+     "chars": 3860
+    },
+    {
+     "file": "lesson-06/part-03.txt",
+     "chars": 2397
+    }
+   ],
+   "mp3": "lesson-06.mp3",
+   "totalChars": 10098
+  },
+  {
+   "lessonId": "balagha-1",
+   "order": 1,
+   "title": "الحقيقة والمجاز",
+   "dir": "lesson-07",
+   "parts": [
+    {
+     "file": "lesson-07/part-01.txt",
+     "chars": 2953
+    }
+   ],
+   "mp3": "lesson-07.mp3",
+   "totalChars": 2953
+  },
+  {
+   "lessonId": "nusus-2",
+   "order": 2,
+   "title": "العفو فاقول: نصوص من صدر الإسلام",
+   "dir": "lesson-08",
+   "parts": [
+    {
+     "file": "lesson-08/part-01.txt",
+     "chars": 3890
+    },
+    {
+     "file": "lesson-08/part-02.txt",
+     "chars": 3537
+    }
+   ],
+   "mp3": "lesson-08.mp3",
+   "totalChars": 7427
+  },
+  {
+   "lessonId": "nusus-3",
+   "order": 3,
+   "title": "قيم الحياة الزوجية: وصية أمامة بنت الحارث",
+   "dir": "lesson-09",
+   "parts": [
+    {
+     "file": "lesson-09/part-01.txt",
+     "chars": 3899
+    },
+    {
+     "file": "lesson-09/part-02.txt",
+     "chars": 571
+    }
+   ],
+   "mp3": "lesson-09.mp3",
+   "totalChars": 4470
+  },
+  {
+   "lessonId": "balagha-2",
+   "order": 2,
+   "title": "علم البيان: التشبيه والاستعارة",
+   "dir": "lesson-10",
+   "parts": [
+    {
+     "file": "lesson-10/part-01.txt",
+     "chars": 3787
+    },
+    {
+     "file": "lesson-10/part-02.txt",
+     "chars": 3854
+    },
+    {
+     "file": "lesson-10/part-03.txt",
+     "chars": 842
+    }
+   ],
+   "mp3": "lesson-10.mp3",
+   "totalChars": 8483
+  },
+  {
+   "lessonId": "nahw-1",
+   "order": 1,
+   "title": "كان الناقصة والتامة",
+   "dir": "lesson-11",
+   "parts": [
+    {
+     "file": "lesson-11/part-01.txt",
+     "chars": 3857
+    },
+    {
+     "file": "lesson-11/part-02.txt",
+     "chars": 839
+    }
+   ],
+   "mp3": "lesson-11.mp3",
+   "totalChars": 4696
+  },
+  {
+   "lessonId": "nahw-2",
+   "order": 2,
+   "title": "أفعال المقاربة والرجاء والشروع",
+   "dir": "lesson-12",
+   "parts": [
+    {
+     "file": "lesson-12/part-01.txt",
+     "chars": 3382
+    }
+   ],
+   "mp3": "lesson-12.mp3",
+   "totalChars": 3382
+  }
+ ]
+}
