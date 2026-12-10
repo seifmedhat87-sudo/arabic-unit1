@@ -1000,6 +1000,16 @@ Object.assign(LESSON_CONTENT, {
   },
 });
 
+/* دمج المحتوى الجديد في قائمة الدروس */
+LESSONS.forEach(function (l) {
+  const c = LESSON_CONTENT[l.id];
+  if (!c) return;
+  if (c.steps) l.steps = c.steps;
+  if (c.summary) l.summary = c.summary;
+  if (c.refs) l.refs = c.refs;
+  if (c.activities) l.activities = c.activities;
+});
+
 
 /* ===== 06-data-questions.js ===== */
 /* ============================================================
