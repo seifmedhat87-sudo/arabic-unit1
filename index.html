@@ -576,6 +576,11 @@ select.field,input.field,textarea.field{width:100%;background:var(--card);border
 .cm-row>.field-hint{grid-column:2;text-align:end}
 .cm-row>.chip{grid-row:2;grid-column:auto;justify-self:start;font-size:10.5px}
 
+.stat{display:block;padding:14px 16px}
+.stat-num{display:block;font-size:26px;font-weight:700;line-height:1.5;color:var(--primary)}
+.stat-lbl{display:block;font-size:11.5px;color:var(--ink-3);font-weight:600;line-height:1.6}
+.stat-accent .stat-num{color:var(--accent)}
+
 </style>
 </head>
 <body>
@@ -2336,10 +2341,10 @@ function renderTeacher() {
     '<div class="page-head"><p class="eyebrow">لوحة المعلم</p><h1 id="teacherTitle">التغطية والبنك والتقارير</h1>' +
     '<p class="lede">كل ما في هذه الصفحة مبني على نصّ الوحدة الأولى من الكتاب. الحقول التي لم تكن واضحة في المصدر لم تُملأ بالتخمين، بل سُجلت في «ما يحتاج مراجعة بشرية» أدناه.</p></div>' +
     '<div class="stat-row">' +
-      '<div class="stat"><b>' + ar(LESSONS.length) + '</b><span>دروس في الوحدة</span></div>' +
-      '<div class="stat stat-accent"><b>' + ar(withContent.length) + '</b><span>دروس مكتملة المحتوى</span></div>' +
-      '<div class="stat"><b>' + ar(totalQ) + '</b><span>سؤالًا في البنك</span></div>' +
-      '<div class="stat"><b>' + ar(REVIEW_FLAGS.length) + '</b><span>بندًا يحتاج مراجعة</span></div>' +
+      '<div class="stat"><span class="stat-num">' + ar(LESSONS.length) + '</span><span class="stat-lbl">دروس في الوحدة</span></div>' +
+      '<div class="stat stat-accent"><span class="stat-num">' + ar(withContent.length) + '</span><span class="stat-lbl">دروس مكتملة المحتوى</span></div>' +
+      '<div class="stat"><span class="stat-num">' + ar(totalQ) + '</span><span class="stat-lbl">سؤالًا في البنك</span></div>' +
+      '<div class="stat"><span class="stat-num">' + ar(REVIEW_FLAGS.length) + '</span><span class="stat-lbl">بندًا يحتاج مراجعة</span></div>' +
     '</div>' +
     '<div class="teacher-grid">' +
       '<section class="panel"><div class="panel-head"><h2>خريطة التغطية</h2></div><div class="panel-body">' +
