@@ -52,7 +52,7 @@ function Shell({ children }: { children: React.ReactNode }) {
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-[17px] text-white">ع</span>
             <span className="hidden text-[15px] font-extrabold sm:block">العربية · الوحدة الأولى</span>
           </Link>
-          <nav className="flex flex-1 items-center gap-1 overflow-x-auto text-[14px] font-semibold" style={{ scrollbarWidth: 'none' }}>
+          <nav className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto text-[14px] font-semibold" style={{ scrollbarWidth: 'none' }}>
             {nav.map((n) => {
               const active = n.href === '/' ? pathname === '/' : pathname.startsWith(n.href);
               return (

@@ -28,6 +28,9 @@ export function QuestionView({
   const [chosen, setChosen] = useState<number | null>(saved ?? null);
   const answered = chosen !== null;
   const correct = answered && chosen === question.correctAnswer;
+  // wrongOptionsAnalysis يحمل ثلاثة تفسيرات للاختيارات الخاطئة بترتيب ظهورها
+  const wrongIdx =
+    chosen !== null && chosen !== question.correctAnswer ? (chosen < question.correctAnswer ? chosen : chosen - 1) : -1;
 
   const spoken = useMemo(
     () => `${question.questionText}. الخيارات: ${question.options.map((o, i) => `${i + 1}. ${o}`).join('. ')}`,
@@ -97,10 +100,10 @@ export function QuestionView({
             {question.explanation}
           </div>
 
-          {!correct && question.wrongOptionsAnalysis[chosen] ? (
+          {!correct && wrongIdx >= 0 && question.wrongOptionsAnalysis[wrongIdx] ? (
             <div className="rounded-xl border p-3 text-[14px] leading-7" style={{ borderColor: 'var(--line)' }}>
               <strong>لماذا لم يكن اختيارك صحيحاً؟ </strong>
-              {question.wrongOptionsAnalysis[chosen]}
+              {question.wrongOptionsAnalysis[wrongIdx]}
             </div>
           ) : null}
 
